@@ -1,5 +1,6 @@
 "use client";
 
+import { useLessonAnswer } from "@/lib/use-lesson-answer";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,10 +26,10 @@ export function QuestionPlayer({
 }) {
   const [item, setItem] = useState<PublicItem | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [choiceId, setChoiceId] = useState("");
-  const [numericValue, setNumericValue] = useState("");
-  const [numericUnit, setNumericUnit] = useState("");
-  const [explanationText, setExplanationText] = useState("");
+  const [choiceId, setChoiceId] = useLessonAnswer(itemId + ":choiceId", "");
+  const [numericValue, setNumericValue] = useLessonAnswer(itemId + ":numericValue", "");
+  const [numericUnit, setNumericUnit] = useLessonAnswer(itemId + ":numericUnit", "");
+  const [explanationText, setExplanationText] = useLessonAnswer(itemId + ":explanationText", "");
   const [rankingOrder, setRankingOrder] = useState<string[]>([]);
   const [hintsUsed, setHintsUsed] = useState(0);
   const [notYetLearned, setNotYetLearned] = useState(false);
@@ -38,10 +39,6 @@ export function QuestionPlayer({
   useEffect(() => {
     setItem(null);
     setResult(null);
-    setChoiceId("");
-    setNumericValue("");
-    setNumericUnit("");
-    setExplanationText("");
     setRankingOrder([]);
     setHintsUsed(0);
     setNotYetLearned(false);
